@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THAUFEEK EASTEL TOPUP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6f3;
+ color:#18352c;
+}
+header{
+ background:#073d32;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ border-bottom:4px solid #d6b65e;
+}
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ color:#e8cb78;
+ letter-spacing:2px;
+}
+header p{margin:8px 0;color:#fff}
+.container{
+ max-width:520px;
+ margin:22px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ box-shadow:0 3px 15px #00000012;
+ margin-bottom:18px;
+}
+h2{color:#07513d;font-size:20px}
+label{
+ display:block;
+ font-weight:bold;
+ margin:15px 0 7px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccc;
+ border-radius:9px;
+ font-size:16px;
+ background:white;
+}
+button{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ padding:15px;
+ background:#087b50;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:20px;
+}
+button:active{opacity:.8}
+.notice{
+ background:#fff7df;
+ border-left:4px solid #d6b65e;
+ padding:13px;
+ border-radius:7px;
+ font-size:13px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ font-size:12px;
+ color:#777;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">THAUFEEK</div>
+ <h2 style="color:white;margin:8px">EASTEL TOPUP</h2>
+ <p>KEDAI TAMBAH NILAI ONLINE</p>
+ <small>MUDAH • PANTAS • DIPERCAYAI</small>
+</header>
+
+<div class="container">
+
+ <div class="card">
+  <h2>Selamat Datang!</h2>
+  <p>Selamat datang ke THAUFEEK EASTEL TOPUP.</p>
+  <p>Buat pesanan tambah nilai EASTEL anda dengan mudah melalui WhatsApp.</p>
+ </div>
+
+ <div class="card">
+  <h2>🛒 Borang Pesanan Topup</h2>
+
+  <form id="orderForm">
+
+   <label>Nama pelanggan</label>
+   <input id="nama" type="text"
+    placeholder="Masukkan nama anda" required>
+
+   <label>Nombor telefon EASTEL</label>
+   <input id="telefon" type="tel"
+    placeholder="Contoh: 01XXXXXXXX" required>
+
+   <label>Pilih jumlah tambah nilai</label>
+   <select id="jumlah" required>
+    <option value="">-- Pilih jumlah --</option>
+    <option value="10">RM10</option>
+    <option value="20">RM20</option>
+    <option value="30">RM30</option>
+    <option value="50">RM50</option>
+    <option value="100">RM100</option>
+   </select>
+
+   <label>Catatan tambahan (jika ada)</label>
+   <input id="catatan" type="text"
+    placeholder="Catatan anda">
+
+   <button type="submit">
+    HANTAR PESANAN MELALUI WHATSAPP
+   </button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>📌 Cara Membuat Pesanan</h2>
+  <p>1. Isi maklumat pesanan.</p>
+  <p>2. Tekan butang WhatsApp.</p>
+  <p>3. Tunggu pengesahan daripada pihak kedai.</p>
+  <p>4. Buat pembayaran selepas menerima arahan pembayaran.</p>
+  <p>5. Topup diproses selepas bayaran disahkan.</p>
+  <div class="notice">
+   Perhatian: Pesanan akan diproses secara manual.
+   Jangan anggap pesanan berjaya sehingga menerima
+   pengesahan daripada pihak kedai.
+  </div>
+ </div>
+
+</div>
+
+<footer>
+ THAUFEEK EASTEL TOPUP<br>
+ © 2026 Hak cipta terpelihara.
+</footer>
+
+<script>
+document.getElementById("orderForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nama=document.getElementById("nama").value.trim();
+ const telefon=document.getElementById("telefon").value.trim();
+ const jumlah=document.getElementById("jumlah").value;
+ const catatan=document.getElementById("catatan").value.trim();
+
+ // GANTIKAN dengan nombor WhatsApp pemilik kedai
+ const whatsapp="601XXXXXXXX";
+
+ if(!nama || !telefon || !jumlah){
+  alert("Sila lengkapkan semua maklumat.");
+  return;
+ }
+
+ if(!/^[0-9+\-\s]{9,15}$/.test(telefon)){
+  alert("Sila masukkan nombor telefon yang betul.");
+  return;
+ }
+
+ const mesej=
+ "ASSALAMUALAIKUM, SAYA INGIN MEMBUAT PESANAN EASTEL TOPUP.\n\n"+
+ "Nama: "+nama+"\n"+
+ "No. Telefon EASTEL: "+telefon+"\n"+
+ "Jumlah: RM"+jumlah+"\n"+
+ "Catatan: "+catatan+"\n\n"+
+ "Mohon pengesahan pesanan. Terima kasih.";
+
+ window.open(
+  "https://wa.me/"+whatsapp+"?text="+encodeURIComponent(mesej),
+  "_blank"
+ );
+});
+</script>
+
+</body>
+</html>
 
