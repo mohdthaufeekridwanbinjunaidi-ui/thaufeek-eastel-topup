@@ -158,7 +158,8 @@ document.getElementById("orderForm")
 
  const nama=document.getElementById("nama").value.trim();
  const telefon=document.getElementById("telefon").value.trim();
- const jumlah=document.getElementById("jumlah").value;
+ const pilihan=document.getElementById("jumlah").value;
+const [jumlah,harga]=pilihan.split("|");
  const catatan=document.getElementById("catatan").value.trim();
 
  // GANTIKAN dengan nombor WhatsApp pemilik kedai
